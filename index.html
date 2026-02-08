@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  background: black;
+  color: #00ffcc;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* CENTER */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+}
+
+/* INPUT & BUTTON */
+input, button {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: none;
+  margin-top: 10px;
+}
+
+button {
+  background: #ff4f81;
+  color: white;
+  cursor: pointer;
+}
+
+/* HIDE */
+.hidden {
+  display: none;
+}
+
+/* TERMINAL */
+#terminal {
+  white-space: pre-line;
+  font-size: 14px;
+  text-align: left;
+  max-width: 90%;
+}
+
+/* CARD */
+.card {
+  background: white;
+  color: #333;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 350px;
+  text-align: center;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* IMAGES */
+img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 PASSWORD SCREEN -->
+<div class="center" id="lock">
+  <h2>🔐 Enter the password</h2>
+  <input id="pass" placeholder="Hint: Your DOB 😉">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- 💻 TERMINAL -->
+<div class="center hidden" id="terminalBox">
+  <div id="terminal"></div>
+</div>
+
+<!-- 🎁 GIFT -->
+<div class="center hidden" id="gift">
+  <button onclick="openGift()">🎁 Click to open your gift</button>
+</div>
+
+<!-- 💖 FINAL SURPRISE -->
+<div class="center hidden" id="surprise">
+
+  <!-- 🎵 MUSIC -->
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h2>Happy Birthday ❤️</h2>
+
+    <p>
+      To the man who makes my world brighter every single day ✨  
+      I coded this little surprise just for you.  
+      May this year bring you success, happiness,  
+      and me… always by your side 💖
+    </p>
+
+    <!-- 📸 YOUR PHOTOS -->
+    <img src="photo1.jpg" alt="Us">
+    <img src="photo2.jpg" alt="Us">
+
+    <strong>— Yours always 💕</strong>
+  </div>
+</div>
+
+<script>
+/* 🔐 PASSWORD */
+function unlock() {
+  const password = document.getElementById("pass").value;
+  if (password === "1234") {
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("terminalBox").classList.remove("hidden");
+    typeTerminal();
+  } else {
+    alert("Wrong password 😜 Try again");
+  }
+}
+
+/* 💻 TERMINAL TEXT */
+const lines = [
+  "Initializing love.exe...",
+  "Loading memories ❤️",
+  "Decrypting feelings 🔐",
+  "Access granted ✔",
+  "",
+  "Happy Birthday, my favorite human 💖"
+];
+
+let i = 0;
+
+function typeTerminal() {
+  if (i < lines.length) {
+    document.getElementById("terminal").innerHTML += lines[i] + "\n";
+    i++;
+    setTimeout(typeTerminal, 600);
+  } else {
+    setTimeout(() => {
+      document.getElementById("terminalBox").classList.add("hidden");
+      document.getElementById("gift").classList.remove("hidden");
+    }, 1500);
+  }
+}
+
+/* 🎁 OPEN GIFT */
+function openGift() {
+  document.getElementById("gift").classList.add("hidden");
+  document.getElementById("surprise").classList.remove("hidden");
+  document.getElementById("music").play();
+  setInterval(createHeart, 400);
+}
+
+/* ❤️ HEARTS */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+</script>
+
+</body>
+</html>
